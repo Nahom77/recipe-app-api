@@ -9,7 +9,7 @@ from recipe import serializers
 class RecipeViewSet(viewsets.ModelViewSet):
     '''view for managing recipe APIs'''
     serializer_class = serializers.RecipeSerializer
-    queryset = Recipe.objects().all()
+    queryset = Recipe.objects.all()
     authentication_classes = [TokenAuthentication]
     permission_classes = [IsAuthenticated]
 
