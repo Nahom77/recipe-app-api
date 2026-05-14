@@ -17,6 +17,10 @@ class RecipeViewSet(viewsets.ModelViewSet):
         '''Retrieve recipes for authenticated user'''
         return self.queryset.filter(user=self.request.user).order_by('-id')
 
+    def perform_create(self, serializer):
+        '''create a new serializer'''
+        serializer.save(user=self.request.user)
+
     def get_serializer_class(self):
         '''Return the serializer class'''
         if self.action == 'list':
