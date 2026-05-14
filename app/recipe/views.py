@@ -29,7 +29,7 @@ class RecipeViewSet(viewsets.ModelViewSet):
         return self.serializer_class
 
 
-class TagViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
+class TagViewSet(mixins.UpdateModelMixin, mixins.ListModelMixin, viewsets.GenericViewSet):
     '''Manage tags in the database'''
     serializer_class = serializers.TagSerializer
     queryset = Tag.objects.all()
