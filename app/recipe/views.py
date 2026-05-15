@@ -23,7 +23,7 @@ class RecipeViewSet(viewsets.ModelViewSet):
         '''Return the serializer class'''
         if self.action == 'list':
             return serializers.RecipeSerializer
-        elif self.action == 'upload_image':
+        elif self.action == 'upload-image':
             return serializers.RecipeImageSerializer
 
         return self.serializer_class
